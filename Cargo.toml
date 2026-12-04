@@ -3,7 +3,7 @@ name = "xmip-core-audit-syslog"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-audit-syslog"
+repository = "https://github.com/xmip-io/xmip-core-audit-syslog"
 description = "The local syslog socket: the systemd journal on Linux, the unified log on macOS. ADR-0062's operating system's log on Unix, which the program that runs hands its audit when audit cannot persist. A xmip-core-audit technology."
 publish.workspace = true
 
