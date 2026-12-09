@@ -50,17 +50,11 @@ impl OperatingSystemLog for Syslog {
             std::process::id()
         );
 
-        if datagram.len() > MOST {
-            let mut end = MOST;
-            while !datagram.is_char_boundary(end) {
-                end -= 1;
-            }
-            datagram.truncate(end);
-        }
+        datagram.truncate(datagram.floor_char_boundary(MOST));
 
         let socket = UnixDatagram::unbound()
             .map_err(|error| AuditError::new(format!("no socket for syslog: {error}")))?;
-        let mut refusals = Vec::new();
+        let mut refusals = Vec::with_capacity(SOCKETS.len());
 
         for path in SOCKETS {
             match socket.send_to(datagram.as_bytes(), path) {
